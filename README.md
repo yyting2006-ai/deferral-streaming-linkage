@@ -1,30 +1,33 @@
-# What Does Deferral Buy?
+# Selective Deferral Improves Streaming Entity Resolution on San Diego 311 Requests
 
-Research artifact for *What Does Deferral Buy? Measuring Provisional Identity in Streaming Linkage*. The current entry point is [`experiments/e37_revision_suite.py`](experiments/e37_revision_suite.py), using the corrected causal event engine. It emits one immutable final `NEW` or `MERGE` per observed record, executes deadlines at their exact UTC times, and enforces a cluster cap of 20 actual records.
+**Tingrui You** (corresponding author) and **Jiayang Wu**<br>
+Hainan International College, Beijing Language and Culture University, Lingshui, Hainan, China<br>
+Correspondence: [yyting2006@163.com](mailto:yyting2006@163.com)
 
-[Latest paper (PDF)](docs/paper/main.pdf) · [LaTeX source ZIP](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/download/v0.2.9/pvldb_revision_source.zip) · [Paper release](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/tag/v0.2.9)
+[Paper](docs/paper/main.pdf) · [Supplement](docs/paper/supplement.pdf) · [LaTeX source](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/download/v0.3.0/pvldb_revision_source.zip) · [Analysis code](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/download/v0.3.0/Supplementary_Analysis_Code.zip) · [Figure source](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/download/v0.3.0/data_figures_source.zip) · [Release v0.3.0](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/tag/v0.3.0)
 
-Version v0.2.9 closes the final submission audit: two occupancy rounding tails,
-the scope of a historical Chicago gain, a claim absent from public inputs,
-legacy zero-denominator documentation and two affiliation addresses. See the
-[final submission audit](docs/paper/final_submission_audit.md).
+When two people report the same problem, a streaming linker has to decide whether to open a new issue or attach a report to an existing one. An early merge can hide the report that a later caller would have matched. **Gate** defers selected merges into older issues and keeps the pending report searchable. A later report can claim it before its deadline. Once published, assignments are final.
 
-![Provisional identity: selected deferred path](docs/paper/figures/fig0_concept.png)
+## Effect on pairwise F1
 
-The 13-page manuscript includes an AI-assisted concept illustration (Figure 1)
-and a technical-roadmap schematic made with ImageGen (Figure 2). The roadmap
-uses four stages and three columns. Figures 3–5 use larger text, paired-effect
-plots, enlarged risk regions and horizontal count comparisons. Their
-[prompts, provenance and source-build verification](docs/paper/README.md) accompany
-the paper. The [post-deadline audit and reporting supplement](reproductions/round2/README.md)
-records the new coverage check, July contrasts and measured resource table.
-The original 120-run scientific results remain unchanged.
+On San Diego 311 requests, Gate improved F1 in all five matched boosted-tree fits in each month. It prevented enough false links across city reference groups to outweigh the true links it lost within groups.
 
-Read the [algorithm](docs/algorithm.md), [complete protocol](docs/causal_protocol.md), [reproduction instructions](docs/REPRODUCE.md), and [data specifications](docs/DATA.md).
+| Replay | Immediate F1 | Gate F1 | Gain in percentage points | Gain when pending reports are hidden |
+|---|---:|---:|---:|---:|
+| May 2024, exploratory | 0.4147 | 0.4670 | **+5.23** | +1.01 pp |
+| July 2024, retrospective validation | 0.4690 | 0.5015 | **+3.25** | +0.58 pp |
 
-![Technical roadmap: temporal protocol, inference, commitment and evaluation](docs/paper/figures/fig1_workflow.png)
+The last column holds the deferral rule fixed and removes pending reports from search. Most of the gain disappears. [Paired comparisons](reproductions/revision_v2/reports/paired_contrasts.csv) report the fit-level uncertainty.
 
-[ARTIFACT.md](ARTIFACT.md) maps each corrected result and figure to its inputs and reproduction command. Software citation metadata are in [CITATION.cff](CITATION.cff); no manuscript DOI or acceptance status is asserted.
+![A pending report remains searchable until a later claim or its deadline](docs/paper/figures/fig0_concept.png)
+
+## Reproduce the paper
+
+[Paper and six figures](docs/paper/README.md) · [Experiment map](ARTIFACT.md) · [Replay instructions](docs/REPRODUCE.md) · [Input data](docs/DATA.md) · [Citation](CITATION.cff)
+
+The [replay engine](experiments/e37_revision_suite.py) emits one final `NEW` or `MERGE` per report, executes deadlines at exact UTC times and caps each issue at 20 records. See the [algorithm](docs/algorithm.md) and [protocol](docs/causal_protocol.md). The 120 recorded replays and the [city snapshots](https://github.com/yyting2006-ai/deferral-streaming-linkage/releases/tag/v0.2.0) are unchanged.
+
+![Study design for the chronological replay, Figure 6](docs/paper/figures/fig1_workflow.png)
 
 ## Checks without municipal source files
 
@@ -63,7 +66,7 @@ python -m analysis.revision_audit --run-dir /absolute/path/to/new-run --policy g
 
 The snapshot fetcher defaults to the versioned `v0.2.0` Release archives for San Diego and Chicago. It checks the archive hash, extracts only the expected member, then verifies the CSV hash. `--source portal` uses the original portal as a fallback; the San Diego direct portal returned HTTP 403 during preparation. See [DATA.md](docs/DATA.md) for the archive URLs, download-verification status, original sources and limits.
 
-The [public release verification record](docs/release_verification.json) documents anonymous archive downloads, extraction with the released fetcher, and manifest/tests/numerical checks from a new public clone. These checks use the existing pinned Python environment and do not constitute a fresh dependency installation or a second full raw-stream replay.
+The [earlier public release verification record](docs/release_verification.json) documents anonymous archive downloads, extraction with the released fetcher, and manifest/tests/numerical checks from a new public clone. These checks use the existing pinned Python environment and do not constitute a fresh dependency installation or a second full raw-stream replay.
 
 ## Historical release
 

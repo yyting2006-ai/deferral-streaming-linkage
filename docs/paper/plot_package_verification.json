@@ -1,24 +1,13 @@
 {
-  "isolated_replot": "passed",
-  "manifest_files_verified": 105,
-  "data_figures_zip_sha256": "1a3fb13e16463adb8864c4cb72574e3be94368c1ed02a7b31c62fa5dfc44854f",
-  "byte_identity_in_current_runtime": {
-    "fig2_main_comparison": {
-      "pdf": true,
-      "svg": true,
-      "source_data.csv": true
-    },
-    "fig3_risk_recall": {
-      "pdf": true,
-      "svg": true,
-      "source_data.csv": true
-    },
-    "fig4_mechanism": {
-      "pdf": true,
-      "svg": true,
-      "source_data.csv": true
-    }
-  },
-  "public_source_text_scan": "passed",
-  "external_geometry_qa_in_isolated_build": false
+  "version": "v0.3.0",
+  "data_figures_zip_sha256": "02510c5b749bdd93c8de36e8ef5862346f7a68a0179986dca731e23bd7721af5",
+  "manifest_members": 103,
+  "pdf_files_matching_latex_source": [
+    "figures/fig2_main_comparison.pdf",
+    "figures/fig3_risk_recall.pdf",
+    "figures/fig4_mechanism.pdf",
+    "figures/fig_pair_tradeoff.pdf"
+  ],
+  "public_inputs_matching_repository": 85,
+  "verification": "File hashes and source data checked against the paper bundle and the public replay archive."
 }

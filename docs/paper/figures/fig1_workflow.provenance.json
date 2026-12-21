@@ -1,39 +1,19 @@
 {
-  "figure": "Manuscript Figure 2: study design",
+  "manuscript_figure": 6,
   "asset": "fig1_workflow.png",
-  "generation_method": "Built-in ImageGen; four-stage three-column technical-roadmap generation using a user-supplied layout reference; followed by a targeted claim/deadline label edit",
-  "generated_date": "2026-10-27",
-  "sha256": "0d55613111e22451243dc2b4933b0dfe8b7a213aa7cce77b657d93ef8785f68d",
+  "generator": "OpenAI ImageGen (built-in)",
+  "created": "2026-11-19",
   "dimensions_px": [
     1774,
     887
   ],
-  "prompt_file": "fig1_workflow.prompt.txt",
-  "purpose": "Illustrative research-workflow schematic; contains no empirical result plot",
-  "output_role": "Author-review schematic; submission eligibility not independently certified",
-  "policy_check": {
-    "date": "2026-10-27",
-    "pages_checked": [
-      "https://www.vldb.org/2027/submission-guidelines.html",
-      "https://www.vldb.org/2027/formatting-guidelines.html"
-    ],
-    "finding": "No image-specific AI eligibility statement located on these two pages; AI assistance is disclosed in the caption."
-  },
-  "source_evidence": [
-    "analysis/render_revision_figures.py: workflow labels",
-    "Manuscript protocol and setup"
+  "sha256": "caf90a2a65f44be5eac789a8235e90429e3da401e3706e9de1e8b57ba8423cd9",
+  "prompt": "fig1_workflow.prompt.txt",
+  "reference_roles": [
+    "user-provided research diagram for composition and visual style",
+    "prior manuscript Figure 2 for study content"
   ],
-  "review": {
-    "kind": "Internal semantic review by an independent subagent and primary agent",
-    "status": "passed",
-    "checks": [
-      "Jan-Feb fit; March calibration; May exploratory; July frozen retrospective validation",
-      "Address, block and token retrieval; 21 fixed features",
-      "One visible pending singleton",
-      "Claim finalizes pending target NEW; seven-day re-score yields NEW/MERGE",
-      "Hidden pending and ten-day cutoff controls",
-      "Five primary scorer seeds; threshold, mechanism, causality and resource evidence"
-    ],
-    "scope": "Selector predicates and claim event ordering remain detailed in Figure 1, the algorithms and body text."
-  }
+  "source_pdf_sha256": "e48c74cc76d1d9d09c3a8611024ac8863bd28fda8e30f4e57c8634af9405739c",
+  "source_manuscript_figure": 2,
+  "latex_source_asset": "fig1_workflow_imagegen.png"
 }

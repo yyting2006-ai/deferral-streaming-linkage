@@ -1,15 +1,62 @@
 {
-  "source_zip_sha256": "fd460e4c2dd07ec173941aecdcb9d4e3e479b6328459c2525c5482682c923eb8",
-  "manifest_files_verified": 38,
-  "isolated_source_build": "passed",
-  "pages": 13,
-  "page_text_equal_to_delivered_pdf": true,
-  "cited_works": 37,
-  "references_start_page": 12,
-  "overfull_boxes": 0,
-  "undefined_references": 0,
-  "public_source_text_scan": "passed",
-  "pdf_sha256": "e48c74cc76d1d9d09c3a8611024ac8863bd28fda8e30f4e57c8634af9405739c",
-  "concept_png_sha256": "fdebceb6371eb848d92b8bb3f5feadefe1fe2dce85dca7533156e78447c3a3d1",
-  "workflow_png_sha256": "0d55613111e22451243dc2b4933b0dfe8b7a213aa7cce77b657d93ef8785f68d"
+  "title": "Selective Deferral Improves Streaming Entity Resolution on San Diego 311 Requests",
+  "authors": [
+    "Tingrui You",
+    "Jiayang Wu"
+  ],
+  "corresponding_author": "Tingrui You",
+  "code_base": "bb565e55353f04f0691f58a409f53e3fe5085460",
+  "version": "v0.3.0",
+  "source_zip_sha256": "7459449072a474992a8486fc9417144cab59fe695b060ee6535f50f78488120f",
+  "source_members": 38,
+  "main": {
+    "pages": 13,
+    "references_start": 12,
+    "pdf_sha256": "ec5090b43b5375d9765f49bb7507c82c9ee45c59920e6b932934ca6d6523ae55",
+    "byline_and_xmp_verified": true
+  },
+  "supplement": {
+    "pages": 7,
+    "references_start": 6,
+    "pdf_sha256": "2401466b1f7ae48c739fd3ef68fff4fcd3a1b14f9ffa6b705fd02b7a90a5c09e",
+    "byline_and_xmp_verified": true
+  },
+  "analysis_zip_sha256": "6cfdaf9d90ec1b09b8863367c21616d506c9e02f04dadc2b70455e5d80ff2900",
+  "original_replay_file_hashes_verified": 120,
+  "May_gate5_gain_pp": 5.23,
+  "May_invisible_gate5_gain_pp": 1.01,
+  "July_gate5_gain_pp": 3.25,
+  "July_invisible_gate5_gain_pp": 0.58,
+  "figures_in_paper_order": [
+    {
+      "number": 1,
+      "latex_file": "fig0_concept.png",
+      "sha256": "fdebceb6371eb848d92b8bb3f5feadefe1fe2dce85dca7533156e78447c3a3d1"
+    },
+    {
+      "number": 2,
+      "latex_file": "fig2_main_comparison.pdf",
+      "sha256": "9801e828cfc96b2d1ac0f0b5ea8bb87eb7fbadfe746e936de9f901cac3094c80"
+    },
+    {
+      "number": 3,
+      "latex_file": "fig_pair_tradeoff.pdf",
+      "sha256": "007e47b5363f08a5d7a6d0e67440fe58835c395fbb245f94a45220ba81bfc889"
+    },
+    {
+      "number": 4,
+      "latex_file": "fig4_mechanism.pdf",
+      "sha256": "709bbc3ac2815f0c17aa019d67862b5d4d5852fc36d2789e60a83e7cc656b74b"
+    },
+    {
+      "number": 5,
+      "latex_file": "fig3_risk_recall.pdf",
+      "sha256": "2237a74dfb6fdf9920a1f87a6317d2ee7e94145e2f9b6ffbdcec4165697fbdf8"
+    },
+    {
+      "number": 6,
+      "latex_file": "fig1_workflow_imagegen.png",
+      "sha256": "caf90a2a65f44be5eac789a8235e90429e3da401e3706e9de1e8b57ba8423cd9"
+    }
+  ]
 }
